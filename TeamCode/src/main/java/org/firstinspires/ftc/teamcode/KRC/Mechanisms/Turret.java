@@ -19,9 +19,9 @@ import dev.nextftc.robot.Mechanism;
  *
  * <pre>
  * 기어: 서보 48T → 15T  (×48/15 = 3.2 빨라짐, 방향 반전)
- *       15T와 같은 축의 60T → 터렛 150T  (×60/150 = 0.4, 방향 다시 반전)
- *       ⇒ 터렛 각도 = 서보 각도 × 1.28, 회전 방향은 서보와 같음
- *       ⇒ 서보 355° 전체 = 터렛 약 454° (±227°)
+ *       15T와 같은 축의 90T → 터렛 150T  (×90/150 = 0.6, 방향 다시 반전)
+ *       ⇒ 터렛 각도 = 서보 각도 × 1.92, 회전 방향은 서보와 같음
+ *       ⇒ 서보 355° 전체 = 터렛 약 682° (±341°)
  * </pre>
  *
  * 0° = 로봇 정면, + = 반시계 (Pedro heading과 같은 방향).
@@ -36,7 +36,7 @@ public class Turret implements Mechanism {
     public static double SERVO_RANGE_DEG = 355;           // Axon MAX MK2 (PWM 500~2500us) 전체 회전각
     public static double PWM_MIN_US = 500, PWM_MAX_US = 2500;
     public static double SERVO_GEAR = 48, IDLER_GEAR = 15;
-    public static double DRIVE_GEAR = 60, TURRET_GEAR = 150;
+    public static double DRIVE_GEAR = 90, TURRET_GEAR = 150;
     /** 터렛이 로봇 정면을 볼 때의 서보 위치. */
     public static double SERVO_CENTER = 0.5;
     /**
@@ -46,7 +46,7 @@ public class Turret implements Mechanism {
     public static boolean SERVO_REVERSED = false;
 
     // ── 제한/조준 ──
-    /** 소프트 리밋(±°). 기구 한계 ±227°, 배선 여유를 두고 설정. */
+    /** 소프트 리밋(±°). 서보는 ±341°까지 돌릴 수 있어 배선을 지켜 주는 것은 이 값뿐이다. */
     public static double MAX_TURRET_DEG = 200;
     /** 조준 미세 보정(°). 계속 한쪽으로 빗나가면 조정. */
     public static double AIM_OFFSET_DEG = 0;
@@ -67,7 +67,7 @@ public class Turret implements Mechanism {
         servo.setPwmRange(PWM_MIN_US, PWM_MAX_US);
     }
 
-    /** 터렛 각도 / 서보 각도 = (48/15) × (60/150) = 1.28 */
+    /** 터렛 각도 / 서보 각도 = (48/15) × (90/150) = 1.92 */
     public static double gearRatio() { return (SERVO_GEAR / IDLER_GEAR) * (DRIVE_GEAR / TURRET_GEAR); }
 
     /** 서보 0→1 동안 터렛이 도는 총 각도(°). */
